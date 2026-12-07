@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan — Study Planner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark">M</span>
+      <div>
+        <h1>Mizan</h1>
+        <p class="sub">Exams in, days out. A study plan that divides itself.</p>
+      </div>
+    </div>
+    <button id="reset" class="ghost" type="button">Clear all</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Add an exam</h2>
+    <form id="exam-form" class="grid">
+      <label class="field">
+        <span>Subject</span>
+        <input id="subject" type="text" placeholder="Organic Chemistry" required maxlength="60">
+      </label>
+      <label class="field">
+        <span>Exam date</span>
+        <input id="date" type="date" required>
+      </label>
+      <label class="field wide">
+        <span>Topics, separated by commas</span>
+        <input id="topics" type="text" placeholder="Alkanes, Alkenes, Alcohols, Isomerism" required>
+      </label>
+      <button class="primary" type="submit">Add to plan</button>
+    </form>
+    <p id="form-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="today" class="card" hidden>
+    <h2>Today <span id="today-date" class="muted"></span></h2>
+    <div id="today-list" class="today-list"></div>
+  </section>
+
+  <section id="exams" class="card" hidden>
+    <h2>Your exams</h2>
+    <div id="exam-list" class="exam-list"></div>
+  </section>
+
+  <p id="empty" class="empty">No exams yet. Add the first one above and the plan builds itself.</p>
+</main>
+
+<footer class="wrap"><p>Everything stays in this browser. Nothing is uploaded.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
